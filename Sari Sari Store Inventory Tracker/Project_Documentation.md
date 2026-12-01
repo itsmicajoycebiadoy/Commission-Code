@@ -81,37 +81,222 @@ The program demonstrates the required course concepts:
 The following abbreviated example illustrates adding a product, completing a purchase, viewing the updated inventory and earnings, and exiting. The main menu is omitted between steps. The user adds 10 units of Rice at PHP 25.50 each, purchases 2 units, and pays PHP 60.00.
 
 ```
-Product name: Rice
-Quantity to add: 10
-Price per item (PHP): 25.50
-Added Rice to the inventory.
+**Figure 1. Running the Program and Adding Product or Restock**
+
+```text
+=== Sari-Sari Store Inventory Tracker ===
+1. Add product or restock
+2. View inventory
+3. Buyer purchase / checkout
+4. Edit product price
+5. Remove product
+6. View total inventory value
+7. View total earnings
+8. View sales summary
+9. Exit
+Choose an option (1-9): 1
+
+Product name: Bubble Gum
+Quantity to add: 5
+Price per item (PHP): 3
+Added Bubble Gum to the inventory.
+```
+
+**Figure 2. View Inventory**
+
+```text
+=== Sari-Sari Store Inventory Tracker ===
+1. Add product or restock
+2. View inventory
+3. Buyer purchase / checkout
+4. Edit product price
+5. Remove product
+6. View total inventory value
+7. View total earnings
+8. View sales summary
+9. Exit
+Choose an option (1-9): 2
+
+--- Store Inventory ---
+Bubble Gum: 5 available | PHP 3.00 each | LOW STOCK
+```
+
+**Figure 3. Buyer Purchase / Checkout**
+
+```text
+=== Sari-Sari Store Inventory Tracker ===
+1. Add product or restock
+2. View inventory
+3. Buyer purchase / checkout
+4. Edit product price
+5. Remove product
+6. View total inventory value
+7. View total earnings
+8. View sales summary
+9. Exit
+Choose an option (1-9): 3
 
 Choose a product:
-1. Rice (10 available)
+1. Bubble Gum (5 available)
 0. Cancel
 Product number: 1
 Quantity to buy: 2
-Running total: PHP 51.00
+Running total: PHP 6.00
 
 Choose a product:
-1. Rice (8 available)
+1. Bubble Gum (3 available)
 0. Cancel
 Product number: 0
-
-Cash payment (PHP 51.00 due): 60
+Cash payment (PHP 6.00 due): 10
 
 --- Receipt ---
-Rice x 2 @ PHP 25.50 = PHP 51.00
-Total: PHP 51.00
-Cash: PHP 60.00
-Change: PHP 9.00
+Bubble Gum x 2 @ PHP 3.00 = PHP 6.00
+Total: PHP 6.00
+Cash: PHP 10.00
+Change: PHP 4.00
+```
 
---- Store Inventory ---
-Rice: 8 available | PHP 25.50 each | IN STOCK
+**Figure 4. Invalid Input Handling**
 
-Total earnings: PHP 51.00
+```text
+=== Sari-Sari Store Inventory Tracker ===
+1. Add product or restock
+2. View inventory
+3. Buyer purchase / checkout
+4. Edit product price
+5. Remove product
+6. View total inventory value
+7. View total earnings
+8. View sales summary
+9. Exit
+Choose an option (1-9): 1
 
-Session earnings: PHP 51.00
+Product name: Dried Mango
+Quantity to add: -5
+Enter a whole number.
+Quantity to add: comprog
+Enter a whole number.
+Quantity to add: 10
+Price per item (PHP): 50
+Added Dried Mango to the inventory.
+```
+
+**Figure 5. Update Product Price**
+
+```text
+=== Sari-Sari Store Inventory Tracker ===
+1. Add product or restock
+2. View inventory
+3. Buyer purchase / checkout
+4. Edit product price
+5. Remove product
+6. View total inventory value
+7. View total earnings
+8. View sales summary
+9. Exit
+Choose an option (1-9): 4
+
+Choose a product:
+1. Bubble Gum (3 available)
+2. Dried Mango (10 available)
+0. Cancel
+Product number: 2
+New price per item (PHP): 40
+Dried Mango price updated to PHP 40.00.
+```
+
+**Figure 6. Removing Product**
+
+```text
+=== Sari-Sari Store Inventory Tracker ===
+1. Add product or restock
+2. View inventory
+3. Buyer purchase / checkout
+4. Edit product price
+5. Remove product
+6. View total inventory value
+7. View total earnings
+8. View sales summary
+9. Exit
+Choose an option (1-9): 5
+
+Choose a product:
+1. Bubble Gum (3 available)
+2. Dried Mango (10 available)
+0. Cancel
+Product number: 1
+Removed Bubble Gum from the inventory.
+```
+
+**Figure 7. Viewing Total Inventory Value**
+
+```text
+=== Sari-Sari Store Inventory Tracker ===
+1. Add product or restock
+2. View inventory
+3. Buyer purchase / checkout
+4. Edit product price
+5. Remove product
+6. View total inventory value
+7. View total earnings
+8. View sales summary
+9. Exit
+Choose an option (1-9): 6
+Total inventory value: PHP 400.00
+```
+
+**Figure 8. Viewing Total Earnings**
+
+```text
+=== Sari-Sari Store Inventory Tracker ===
+1. Add product or restock
+2. View inventory
+3. Buyer purchase / checkout
+4. Edit product price
+5. Remove product
+6. View total inventory value
+7. View total earnings
+8. View sales summary
+9. Exit
+Choose an option (1-9): 7
+Total earnings: PHP 6.00
+```
+
+**Figure 9. Viewing Sales Summary**
+
+```text
+=== Sari-Sari Store Inventory Tracker ===
+1. Add product or restock
+2. View inventory
+3. Buyer purchase / checkout
+4. Edit product price
+5. Remove product
+6. View total inventory value
+7. View total earnings
+8. View sales summary
+9. Exit
+Choose an option (1-9): 8
+
+--- Sales Summary ---
+Dried Mango: 5 unit(s) sold
+Total units sold: 5
+```
+
+**Figure 10. Exit**
+
+```text
+=== Sari-Sari Store Inventory Tracker ===
+1. Add product or restock
+2. View inventory
+3. Buyer purchase / checkout
+4. Edit product price
+5. Remove product
+6. View total inventory value
+7. View total earnings
+8. View sales summary
+9. Exit
+Choose an option (1-9): 9
+Session earnings: PHP 206.00
 Thank you for using the inventory tracker!
 ```
 
