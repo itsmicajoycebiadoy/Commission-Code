@@ -83,7 +83,7 @@ The following abbreviated example illustrates adding a product, completing a pur
 ```
 **Figure 1. Running the Program and Adding Product or Restock**
 
-```text
+```t
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -104,7 +104,7 @@ Added Bubble Gum to the inventory.
 
 **Figure 2. View Inventory**
 
-```text
+```
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -123,7 +123,7 @@ Bubble Gum: 5 available | PHP 3.00 each | LOW STOCK
 
 **Figure 3. Buyer Purchase / Checkout**
 
-```text
+```
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -158,7 +158,7 @@ Change: PHP 4.00
 
 **Figure 4. Invalid Input Handling**
 
-```text
+```
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -183,7 +183,7 @@ Added Dried Mango to the inventory.
 
 **Figure 5. Update Product Price**
 
-```text
+```
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -207,7 +207,7 @@ Dried Mango price updated to PHP 40.00.
 
 **Figure 6. Removing Product**
 
-```text
+```
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -230,7 +230,7 @@ Removed Bubble Gum from the inventory.
 
 **Figure 7. Viewing Total Inventory Value**
 
-```text
+```
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -247,7 +247,7 @@ Total inventory value: PHP 400.00
 
 **Figure 8. Viewing Total Earnings**
 
-```text
+```
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -264,7 +264,7 @@ Total earnings: PHP 6.00
 
 **Figure 9. Viewing Sales Summary**
 
-```text
+```
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -284,7 +284,7 @@ Total units sold: 5
 
 **Figure 10. Exit**
 
-```text
+```
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
