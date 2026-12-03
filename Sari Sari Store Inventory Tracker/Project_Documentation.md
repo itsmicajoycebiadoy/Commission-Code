@@ -78,12 +78,12 @@ The program demonstrates the required course concepts:
 
 ## 5. Sample Run
 
-The following abbreviated example illustrates adding a product, completing a purchase, viewing the updated inventory and earnings, and exiting. The main menu is omitted between steps. The user adds 10 units of Rice at PHP 25.50 each, purchases 2 units, and pays PHP 60.00.
+The following example shows adding and restocking options, viewing inventory, completing purchases, handling invalid input, editing a price, removing a product, viewing reports, and exiting.
 
 ```
 **Figure 1. Running the Program and Adding Product or Restock**
 
-```t
+```
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
