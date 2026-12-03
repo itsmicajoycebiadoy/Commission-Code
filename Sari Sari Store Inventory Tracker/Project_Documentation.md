@@ -82,6 +82,7 @@ The following example shows adding products, viewing inventory, completing purch
 
 **Figure 1. Running the Program and Adding Product or Restock**
 
+```text
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -98,9 +99,11 @@ Product name: Bubble Gum
 Quantity to add: 5
 Price per item (PHP): 3
 Added Bubble Gum to the inventory.
+```
 
 **Figure 2. View Inventory**
 
+```text
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -115,9 +118,11 @@ Choose an option (1-9): 2
 
 --- Store Inventory ---
 Bubble Gum: 5 available | PHP 3.00 each | LOW STOCK
+```
 
 **Figure 3. Buyer Purchase / Checkout**
 
+```text
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -148,9 +153,11 @@ Bubble Gum x 2 @ PHP 3.00 = PHP 6.00
 Total: PHP 6.00
 Cash: PHP 10.00
 Change: PHP 4.00
+```
 
 **Figure 4. Invalid Input Handling**
 
+```text
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -171,9 +178,11 @@ Enter a whole number.
 Quantity to add: 10
 Price per item (PHP): 50
 Added Dried Mango to the inventory.
+```
 
 **Figure 5. Update Product Price**
 
+```text
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -193,9 +202,11 @@ Choose a product:
 Product number: 2
 New price per item (PHP): 40
 Dried Mango price updated to PHP 40.00.
+```
 
 **Figure 6. Removing Product**
 
+```text
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -214,9 +225,11 @@ Choose a product:
 0. Cancel
 Product number: 1
 Removed Bubble Gum from the inventory.
+```
 
 **Figure 7. Viewing Total Inventory Value**
 
+```text
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -229,9 +242,11 @@ Removed Bubble Gum from the inventory.
 9. Exit
 Choose an option (1-9): 6
 Total inventory value: PHP 400.00
+```
 
 **Figure 8. Viewing Total Earnings**
 
+```text
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -244,9 +259,11 @@ Total inventory value: PHP 400.00
 9. Exit
 Choose an option (1-9): 7
 Total earnings: PHP 6.00
+```
 
 **Figure 9. Viewing Sales Summary**
 
+```text
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -262,9 +279,11 @@ Choose an option (1-9): 8
 --- Sales Summary ---
 Dried Mango: 0 unit(s) sold
 No sales have been recorded yet.
+```
 
 **Figure 10. Exit**
 
+```text
 === Sari-Sari Store Inventory Tracker ===
 1. Add product or restock
 2. View inventory
@@ -278,6 +297,7 @@ No sales have been recorded yet.
 Choose an option (1-9): 9
 Session earnings: PHP 6.00
 Thank you for using the inventory tracker!
+```
 
 During checkout, choosing 0 ends product selection and proceeds to payment if the cart contains an item.
 Invalid quantities, prices, and menu selections are rejected with an explanatory message. If the customer enters a quantity greater than the remaining stock, the program rejects that quantity. If the cash payment is insufficient, it asks for payment again. Pressing Ctrl+C stops the program and displays an exit message.
