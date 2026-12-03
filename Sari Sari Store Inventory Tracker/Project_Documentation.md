@@ -260,8 +260,8 @@ Total earnings: PHP 6.00
 Choose an option (1-9): 8
 
 --- Sales Summary ---
-Dried Mango: 5 unit(s) sold
-Total units sold: 5
+Dried Mango: 0 unit(s) sold
+No sales have been recorded yet.
 
 **Figure 10. Exit**
 
@@ -276,7 +276,7 @@ Total units sold: 5
 8. View sales summary
 9. Exit
 Choose an option (1-9): 9
-Session earnings: PHP 206.00
+Session earnings: PHP 6.00
 Thank you for using the inventory tracker!
 
 During checkout, choosing 0 ends product selection and proceeds to payment if the cart contains an item.
