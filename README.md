@@ -7,7 +7,7 @@ This repository contains the course project folders:
 
 ## Library Book Checkout Tracker
 
-The program and its documentation are in the `Library Book Checkout Tracker` folder:
+The program and its documentation are in the [Library Book Checkout Tracker](Library%20Book%20Checkout%20Tracker/) folder:
 
 - `Aquino_Mayao_Valdez_FinalProject.py`
 - `Library_Book_Checkout_Tracker_Documentation.md`
