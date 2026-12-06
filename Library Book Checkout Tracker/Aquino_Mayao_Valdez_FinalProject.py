@@ -5,6 +5,7 @@
 # Date         : December 7, 2026
 # How to run   : python Aquino_Mayao_Valdez_FinalProject.py
 
+# Import date to compare a due date with today's date.
 from datetime import date
 
 
@@ -61,9 +62,14 @@ def is_valid_date(date_text):
 
 def is_overdue(due_date_text):
     """Check whether a due date is before today."""
-    year, month, day = due_date_text.split("-")
-    due_date = date(int(year), int(month), int(day))
-    return date.today() > due_date
+    date_parts = due_date_text.split("-")
+    year = int(date_parts[0])
+    month = int(date_parts[1])
+    day = int(date_parts[2])
+
+    due_date = date(year, month, day)
+    today = date.today()
+    return due_date < today
 
 
 def get_due_date():
@@ -105,10 +111,10 @@ def choose_book(books, available_only):
     number = 1
     for key in book_keys:
         book = books[key]
-        print(
-            f"{number}. {book['title']} "
-            f"({book['available']} of {book['total']} available)"
-        )
+        title = book["title"]
+        available = book["available"]
+        total = book["total"]
+        print(f"{number}. {title} ({available} of {total} available)")
         number += 1
     print("0. Cancel")
 
@@ -136,8 +142,8 @@ def add_book(books):
     # Feature: add a new title or add copies to an existing title.
     # Read and validate the book title from the user.
     title = input("Book title: ").strip()
-    if title == "" or not title.isprintable():
-        print("Book title cannot be blank or contain control characters.")
+    if title == "":
+        print("Book title cannot be blank.")
         return False
 
     quantity = get_positive_number("Number of copies to add: ")
@@ -176,11 +182,11 @@ def view_catalog(books):
     # Print the available, checked-out, and total counts for every book.
     for key in books:
         book = books[key]
-        print(
-            f"{book['title']}: {book['available']} available, "
-            f"{book['total'] - book['available']} checked out, "
-            f"{book['total']} total"
-        )
+        title = book["title"]
+        available = book["available"]
+        checked_out = book["total"] - available
+        total = book["total"]
+        print(f"{title}: {available} available, {checked_out} checked out, {total} total")
         count += 1
 
     return count
@@ -201,22 +207,20 @@ def check_out_book(books, loans):
 
     # Save the borrower and due date along with the selected book.
     borrower = input("Borrower's name: ").strip()
-    if borrower == "" or not borrower.isprintable():
-        print("Borrower's name cannot be blank or contain control characters.")
+    if borrower == "":
+        print("Borrower's name cannot be blank.")
         return False
 
     due_date = get_due_date()
+    title = books[selected_key]["title"]
     loans.append({
         "book_key": selected_key,
-        "book_title": books[selected_key]["title"],
+        "book_title": title,
         "borrower": borrower,
         "due_date": due_date,
     })
     books[selected_key]["available"] -= 1
-    print(
-        f"{books[selected_key]['title']} checked out to {borrower}. "
-        f"Due date: {due_date}."
-    )
+    print(f"{title} checked out to {borrower}. Due date: {due_date}.")
     return True
 
 
@@ -233,10 +237,9 @@ def choose_loan(loans):
     number = 1
     for loan in loans:
         title = loan["book_title"]
-        print(
-            f"{number}. {title} | {loan['borrower']} | "
-            f"Due: {loan['due_date']}"
-        )
+        borrower = loan["borrower"]
+        due_date = loan["due_date"]
+        print(f"{number}. {title} | {borrower} | Due: {due_date}")
         number += 1
     print("0. Cancel")
 
@@ -271,10 +274,7 @@ def view_active_checkouts(loans):
     number = 1
     # Print each checkout with a number the user can recognize.
     for loan in loans:
-        print(
-            f"{number}. {loan['book_title']} | Borrower: {loan['borrower']} | "
-            f"Due: {loan['due_date']}"
-        )
+        print(f"{number}. {loan['book_title']} | Borrower: {loan['borrower']} | Due: {loan['due_date']}")
         number += 1
 
     return len(loans)
@@ -321,10 +321,6 @@ def main():
         print("6. Exit")
 
         choice = input("Choose an option (1-6): ").strip()
-        if choice.isdecimal() and 1 <= int(choice) <= 6:
-            choice = str(int(choice))
-        else:
-            choice = ""
 
         # Run only the function for the menu choice entered by the user.
         if choice == "1":
@@ -351,7 +347,4 @@ def main():
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (KeyboardInterrupt, EOFError):
-        print("\nProgram stopped. Thank you for using the Library Book Checkout Tracker.")
+    main()

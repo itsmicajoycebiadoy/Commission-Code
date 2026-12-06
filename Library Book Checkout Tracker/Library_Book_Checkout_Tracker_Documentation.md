@@ -21,6 +21,8 @@ All book and checkout information is stored in memory while the program runs. It
 python Aquino_Mayao_Valdez_FinalProject.py
 ```
 
+Choose menu option 6 to exit normally. Ctrl+C and Ctrl+Z are not handled by the program.
+
 ## 2. Menu and Main Features
 
 | Option | Action |
@@ -67,7 +69,7 @@ The program demonstrates these introductory programming concepts:
 - **Selection and repetition:** if, elif, and else statements process choices, validation, and the late or on-time decision. while loops repeat the menu and invalid-input prompts. for loops display books and active checkouts.
 - **Functions:** The program separates input validation, book selection, catalog management, checkout, return, overdue checking, and display work into functions that use parameters and return values.
 - **Modules:** The `date` class from Python's built-in `datetime` module provides today's date and allows two dates to be compared.
-- **Input validation:** The program rejects blank or non-printable titles and borrower names, non-positive or non-integer copy quantities, invalid menu and selection numbers, and impossible or incorrectly formatted dates. The date checker accounts for leap years: years divisible by 400 are leap years, as are years divisible by 4 but not by 100.
+- **Input validation:** The program rejects blank titles and borrower names, non-positive or non-integer copy quantities, invalid menu and selection numbers, and impossible or incorrectly formatted dates. The date checker accounts for leap years: years divisible by 400 are leap years, as are years divisible by 4 but not by 100.
 
 ## 5. Sample Run
 
@@ -246,7 +248,7 @@ The sample run demonstrates that invalid menu entries, non-positive quantities, 
 
 We reviewed, tested, and understand the submitted program and documentation. Each group member is prepared to explain the program's functions, logic, and operation.
 
-**AI assistance disclosure:** Our group selected the project, supplied the requirements and finalized the program, using a starter program and documentation generated with GitHub Copilot. We also used Claude, an AI assistant made by Anthropic, to review the code and documentation. Following that review, our group updated the code, including adding inline comments and handling end-of-input. Claude also suggested documentation revisions, helped format the documentation and prepared presentation materials, including a code explanation guide.
+**AI assistance disclosure:** Our group selected the project, supplied the requirements and finalized the program, using a starter program and documentation generated with GitHub Copilot. We also used Claude, an AI assistant made by Anthropic, to review the code and documentation. Following that review, our group updated the code, including adding inline comments. Claude also suggested documentation revisions, helped format the documentation and prepared presentation materials, including a code explanation guide.
 
 **Signatures:**
 
