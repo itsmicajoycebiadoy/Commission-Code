@@ -13,7 +13,7 @@ The Library Book Checkout Tracker is a command-line Python application designed 
 
 Libraries may find it difficult to monitor available copies, record who borrowed each book, and keep track of return dates manually. This program organizes those records and updates the available copy count whenever a book is checked out or returned. It uses terminal input and output through input() and print().
 
-All book and checkout information is stored in memory while the program runs. It is not saved to a file or database, so the information is cleared when the program exits. Due dates must be valid calendar dates in YYYY-MM-DD format. The program records due dates but does not compare them with today's date or automatically identify overdue books.
+All book and checkout information is stored in memory while the program runs. It is not saved to a file or database, so the information is cleared when the program exits. Due dates must be valid calendar dates in YYYY-MM-DD format. When a book is returned, the program compares its due date with today's date (taken from the computer's clock) and reports whether the book was returned late or on time. A book due today is not considered late. The active checkouts list displays due dates but does not mark overdue books.
 
 **How to run:** Open a terminal in the folder containing the program and run:
 
@@ -28,13 +28,13 @@ python Aquino_Mayao_Valdez_FinalProject.py
 | 1 | Add a book and Add copies of an existing title |
 | 2 | View the catalog and copy counts |
 | 3 | Check out an available book |
-| 4 | Return a checked-out book |
+| 4 | Return a checked-out book and show whether it was returned late or on time |
 | 5 | View active checkouts and due dates |
 | 6 | Exit |
 
 When a title is already in the catalog, the program matches it without regard to capitalization and increases its total and available copy counts. New titles start with all copies available.
 
-During checkout, the user selects an available title, enters the borrower's name, and supplies a due date. The program records one copy as checked out and reduces the available count by one. If there are no available books, checkout cannot proceed. During a return, the user selects an active checkout; the program removes that checkout and restores one copy to the catalog's available count. Entering 0 at a book or checkout selection cancels that operation.
+During checkout, the user selects an available title, enters the borrower's name, and supplies a due date. The program records one copy as checked out and reduces the available count by one. If there are no available books, checkout cannot proceed. During a return, the user selects an active checkout; the program removes that checkout, restores one copy to the catalog's available count, and compares the due date with today's date. It then prints "Note: This book was returned late." if today is after the due date, or "Returned on time." otherwise. Entering 0 at a book or checkout selection cancels that operation.
 
 ## 3. Function Descriptions
 
@@ -42,6 +42,7 @@ During checkout, the user selects an available title, enters the borrower's name
 |---|---|
 | `get_positive_number(prompt)` | Repeats until a positive whole number is entered, then returns it. |
 | `is_valid_date(date_text)` | Checks the date format, year, month, day, month length, and leap-year rule; returns True or False. |
+| `is_overdue(due_date_text)` | Converts a YYYY-MM-DD due date into a date and compares it with today's date using the `datetime` module; returns True if today is after the due date, otherwise False. |
 | `get_due_date()` | Repeats until a valid date in YYYY-MM-DD format is entered, then returns the date string. |
 | `choose_book(books, available_only)` | Displays catalog titles, optionally showing only titles with available copies; returns the selected title key or an empty string if cancelled or no eligible titles are available. |
 | `add_book(books)` | Adds a title or increases the copies of an existing title; returns whether the addition succeeded. |
@@ -49,22 +50,23 @@ During checkout, the user selects an available title, enters the borrower's name
 | `check_out_book(books, loans)` | Validates a checkout, records the borrower and due date, reduces availability, and returns whether checkout succeeded. |
 | `choose_loan(loans)` | Displays active checkouts and returns the selected loan's list index, or -1 if cancelled or no active checkouts exist. |
 | `view_active_checkouts(loans)` | Displays active borrowers and due dates; returns the number of checkouts displayed. |
-| `return_book(books, loans)` | Removes the selected checkout and restores one available copy; returns whether the return succeeded. |
+| `return_book(books, loans)` | Removes the selected checkout, restores one available copy, uses `is_overdue()` to display whether the book was returned late or on time, and returns whether the return succeeded. |
 | `main()` | Creates the in-memory catalog and checkout list, runs the menu, and calls the appropriate functions until the user exits. |
 
 ## 4. Data Organization and Programming Concepts
 
 The books dictionary uses each lowercase book title as a key. Each value is another dictionary containing the display title, total number of copies, and number of available copies. Lowercase keys make titles such as Dune and dune refer to the same catalog entry.
 
-The loans list stores one dictionary for each active checkout. A loan record contains the book key, display title, borrower's name, and due date. The book key connects each checkout to its catalog entry so a return can update the correct available-copy count. Both data structures exist only for the current program session.
+The loans list stores one dictionary for each active checkout. A loan record contains the book key, display title, borrower's name, and due date. The book key connects each checkout to its catalog entry so a return can update the correct available-copy count. The stored due date is also used at return time to decide whether the book is late. Both data structures exist only for the current program session.
 
 The program demonstrates these introductory programming concepts:
 
 - **Variables and data types:** Strings store titles, names, dates, and menu input; integers store copy counts and selection numbers; booleans control validation and menu loops. Dictionaries and a list organize the catalog and checkout records.
-- **Type conversion and operators:** int() converts validated number input. Arithmetic operators update copy counts. Comparison and logical operators check menu choices, quantities, and calendar-date conditions.
-- **Input and output:** input() collects menu selections and book details. print() and formatted strings display the menu, catalog, checkout details, and validation messages.
-- **Selection and repetition:** if, elif, and else statements process choices and validation. while loops repeat the menu and invalid-input prompts. for loops display books and active checkouts.
-- **Functions:** The program separates input validation, book selection, catalog management, checkout, return, and display work into functions that use parameters and return values.
+- **Type conversion and operators:** int() converts validated number input. Arithmetic operators update copy counts. Comparison and logical operators check menu choices, quantities, calendar-date conditions, and whether today's date is after a due date.
+- **Input and output:** input() collects menu selections and book details. print() and formatted strings display the menu, catalog, checkout details, late or on-time return messages, and validation messages.
+- **Selection and repetition:** if, elif, and else statements process choices, validation, and the late or on-time decision. while loops repeat the menu and invalid-input prompts. for loops display books and active checkouts.
+- **Functions:** The program separates input validation, book selection, catalog management, checkout, return, overdue checking, and display work into functions that use parameters and return values.
+- **Modules:** The `date` class from Python's built-in `datetime` module provides today's date and allows two dates to be compared.
 - **Input validation:** The program rejects blank or non-printable titles and borrower names, non-positive or non-integer copy quantities, invalid menu and selection numbers, and impossible or incorrectly formatted dates. The date checker accounts for leap years: years divisible by 400 are leap years, as are years divisible by 4 but not by 100.
 
 ## 5. Sample Run
@@ -203,7 +205,7 @@ Choose an option (1-6): 5
 2. Dune | Borrower: Sam | Due: 2026-12-20
 ```
 
-**Figure 6. Returning a Book**
+**Figure 6. Returning a Book (On Time)**
 
 ```text
 === Library Book Checkout Tracker ===
@@ -221,6 +223,7 @@ Choose a checkout to return:
 0. Cancel
 Checkout number: 1
 The Little Prince returned by Alex.
+Returned on time.
 ```
 
 **Figure 7. Exiting the Program**
@@ -237,7 +240,7 @@ Choose an option (1-6): 6
 Thank you for using the Library Book Checkout Tracker!
 ```
 
-The sample run demonstrates that invalid menu entries, non-positive quantities, and impossible calendar dates are rejected. The program requests valid input before continuing. After Figure 3's checkout, Figure 4 shows adding one more copy of The Little Prince; this restocking operation increases its total to three copies and leaves two available before the next checkout.
+The sample run demonstrates that invalid menu entries, non-positive quantities, and impossible calendar dates are rejected. The program requests valid input before continuing. After Figure 3's checkout, Figure 4 shows adding one more copy of The Little Prince; this restocking operation increases its total to three copies and leaves two available before the next checkout. In Figure 6, the book is returned before its due date, so the program reports "Returned on time." If a book is returned after its due date, the program instead prints "Note: This book was returned late."
 
 ## 6. Originality Statement and AI Assistance Disclosure
 

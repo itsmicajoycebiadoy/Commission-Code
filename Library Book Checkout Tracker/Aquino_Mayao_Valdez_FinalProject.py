@@ -5,6 +5,8 @@
 # Date         : December 7, 2026
 # How to run   : python Aquino_Mayao_Valdez_FinalProject.py
 
+from datetime import date
+
 
 def get_positive_number(prompt):
     """Ask for a positive whole number and return it."""
@@ -55,6 +57,13 @@ def is_valid_date(date_text):
 
     # The entered day must exist in the selected month.
     return 1 <= day <= days_in_month[month - 1]
+
+
+def is_overdue(due_date_text):
+    """Check whether a due date is before today."""
+    year, month, day = due_date_text.split("-")
+    due_date = date(int(year), int(month), int(day))
+    return date.today() > due_date
 
 
 def get_due_date():
@@ -284,6 +293,10 @@ def return_book(books, loans):
     # Add the returned copy back to the catalog and remove the active loan.
     books[loan["book_key"]]["available"] += 1
     print(f"{loan['book_title']} returned by {loan['borrower']}.")
+    if is_overdue(loan["due_date"]):
+        print("Note: This book was returned late.")
+    else:
+        print("Returned on time.")
     del loans[loan_index]
     return True
 
