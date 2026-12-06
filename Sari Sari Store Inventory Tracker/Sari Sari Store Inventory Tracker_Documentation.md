@@ -51,14 +51,14 @@ After successful payment, the program prints a receipt, deducts the purchased qu
 | `get_quantity(prompt)` | Repeatedly requests and returns a positive whole-number quantity. |
 | `get_price(prompt)` | Repeatedly requests and returns a positive price not exceeding PHP 1,000,000. |
 | `choose_product(inventory, cart)` | Displays products and their remaining available quantities; returns the selected product key, or an empty string when `0` is chosen. |
-| `add_product(inventory)` | Adds a new product or increases the quantity of an existing product. Returns `True` if the operation succeeds and `False` if the name is invalid. |
-| `view_inventory(inventory)` | Displays product quantities, prices, and stock status; returns the number of products displayed. |
+| `add_product(inventory)` | Checks the product name, validates a quantity, and adds a new product or increases the stock of an existing product. |
+| `view_inventory(inventory)` | Displays product quantities, prices, and stock status. It returns no value. |
 | `checkout(inventory)` | Builds a cart, checks stock, collects sufficient payment, prints a receipt, updates stock and units sold, and returns the paid order total. Returns `0.0` if the inventory is empty or the cart is empty when selection ends. |
-| `edit_product_price(inventory)` | Changes the selected product's price and returns whether the update was completed. |
-| `remove_product(inventory)` | Removes the selected product and returns whether it was removed. |
-| `view_inventory_value(inventory)` | Calculates, displays, and returns the value of the remaining stock. |
-| `view_sales_summary(inventory)` | Displays units sold for products currently in inventory and returns the total units sold for those products. |
-| `main()` | Runs the nine-option menu, updates session earnings after successful checkouts, and returns the total earnings when the user exits. |
+| `edit_product_price(inventory)` | Lets the user select a product and replace its selling price. It returns no value. |
+| `remove_product(inventory)` | Lets the user select a product and remove it from the inventory. It returns no value. |
+| `view_inventory_value(inventory)` | Calculates and displays the total value of the remaining stock. It returns no value. |
+| `view_sales_summary(inventory)` | Displays units sold for each product and the total units sold. It returns no value. |
+| `main()` | Runs the nine-option menu and updates session earnings after successful checkouts. It ends the program when the user chooses Exit. |
 
 ## 4. Data Organization and Programming Concepts
 
@@ -66,15 +66,16 @@ Products are stored in an `inventory` dictionary. Each lowercase product name is
 
 The program demonstrates the required course concepts:
 
-- **Variables and data types:** Strings store product names and menu input; integers store quantities and units sold; floats store prices, payment, change, and earnings; booleans control loops (`valid`, `running`, `shopping`, `cash_valid`); dictionaries organize product and cart records.
-- **Type conversion:** `int()` converts validated quantity, menu, and product-number input, while `float()` converts validated price and payment input.
-- **Operators:** Arithmetic operators calculate stock changes, item totals, order totals, inventory value, and change. Relational operators compare quantities, prices, menu choices, and payment amounts. The validation logic uses the logical operators `not`, `and`, and `or`.
+- **Variables and data types:** Strings store product names and menu input; integers store quantities and units sold; floats store prices, payment, change, and earnings; lists hold product keys; dictionaries organize product records and cart quantities.
+- **Type conversion:** `int()` converts validated quantity, menu, and product-number input, while `float()` converts a validated price or payment into a decimal number.
+- **Operators:** Arithmetic operators calculate stock changes, item totals, order totals, inventory value, and change. Relational operators compare quantities, prices, menu choices, and payment amounts. Logical operators such as `not` and `or` support input validation.
 - **Input and output:** `input()` collects user entries, while `print()` and f-strings display menus, product details, receipts, and totals.
 - **Selection structures:** `if`, `elif`, and `else` statements handle menu choices, validation, stock availability, and checkout conditions.
-- **Repetition structures:** `while` loops repeat the main menu, product-selection process, checkout process, payment prompt, and input-validation prompts. `for` loops display and process inventory and cart entries.
-- **Functions:** Eleven user-defined functions divide the program into input validation, product selection, inventory management, checkout, and reporting tasks. Functions use parameters and return values to pass information and results.
+- **Repetition structures:** `while` loops repeat the main menu, product-selection process, checkout process, payment prompt, and input-validation prompts. `for` loops display inventory records and process cart entries.
+- **Functions:** Eleven separate, non-nested functions divide the program into input validation, product selection, inventory management, checkout, and reporting tasks. Functions accept parameters when they need inventory or prompt information and return values only where a result is needed.
+- **Data structures:** The `inventory` dictionary maps lowercase product names to product details, while the `cart` dictionary temporarily maps selected product keys to purchase quantities. `sum()` processes the inventory values with a generator expression.
 - **Input validation:** The program checks that quantities are positive whole numbers; prices and cash payments are valid positive decimal amounts not exceeding PHP 1,000,000; order totals do not exceed PHP 1,000,000; product names are not blank and contain no control characters; and menu and product selections are within the permitted range. Invalid entries prompt the user again or return to the menu rather than being accepted.
-- **Comments and documentation:** The source code includes a header comment, function docstrings, and inline comments explaining non-obvious operations.
+- **Comments and documentation:** The source code includes a header comment, section comments above functions, function docstrings, and simple comments that explain important operations.
 
 ## 5. Sample Run
 
