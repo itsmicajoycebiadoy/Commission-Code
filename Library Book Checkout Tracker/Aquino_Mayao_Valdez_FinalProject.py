@@ -2,7 +2,7 @@
 # Course       : CPET 140 / CPT 111 - Computer Programming I
 # Purpose      : Track books, borrowers, borrowed dates, returns, and due dates.
 # Author(s)    : Heaven Aquino, John Loyd Mayao, Lawrence Valdez
-# Date         : December 7, 2026
+# Date         : December 9, 2026
 # How to run   : python Aquino_Mayao_Valdez_FinalProject.py
 
 # Import date to compare a due date with today's date.

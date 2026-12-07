@@ -3,7 +3,7 @@
 **Course:** CPET 140 / CPT 111 – Computer Programming I  
 **Program file:** `Aquino_Mayao_Valdez_FinalProject.py`  
 **Author(s):** Heaven Aquino, John Loyd Mayao, Lawrence Valdez  
-**Date:** December 7, 2026  
+**Date:** December 9, 2026  
 
 ---
 

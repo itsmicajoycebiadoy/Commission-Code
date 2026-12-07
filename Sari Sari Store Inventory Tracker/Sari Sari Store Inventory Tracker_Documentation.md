@@ -3,7 +3,7 @@
 **Course:** CPET 140 / CPT 111 – Computer Programming I
 **Program file:** `Carrido_Garcellano_Bautista_FinalProject.py`
 **Authors:** Earl Jean Addison D. Carrido; Calvin Joseph T. Garcellano; Mark Christian F. Bautista
-**Date:** December 7, 2026
+**Date:** December 9, 2026
 
 ---
 

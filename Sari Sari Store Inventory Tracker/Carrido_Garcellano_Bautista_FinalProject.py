@@ -3,7 +3,7 @@
 # Purpose      : Manage store products, stock, purchases, and earnings.
 # Authors      : Earl Jean Addison D. Carrido, Calvin Joseph T. Garcellano,
 #                Mark Christian F. Bautista
-# Date         : December 7, 2026
+# Date         : December 9, 2026
 # How to run   : python Carrido_Garcellano_Bautista_FinalProject.py
 
 LOW_STOCK_LIMIT = 5
