@@ -34,6 +34,7 @@ The program requests weight and height, checks the entries, calculates BMI, and 
 | Input validation | Requires a whole number or a decimal with digits on both sides, such as `65` or `65.5`. Rejects entries such as `.5`, `65.`, letters, and values outside the allowed range; then asks again. |
 | BMI calculation | Converts height to meters and applies the BMI formula. The result is displayed to one decimal place. |
 | Category and advice | Uses the BMI ranges below to select a category and show general advice. |
+| Category reference | Displays the BMI categories at startup by iterating over the reference rows. |
 | Repeat or exit | After displaying a result, lets the user choose to enter weight and height again or exit. Invalid menu choices are rejected and prompted again. |
 | Interruption handling | Pressing Ctrl+C stops the program and displays a short message. |
 
@@ -67,7 +68,7 @@ The program demonstrates these course concepts:
 - **Operators:** Arithmetic operators convert centimeters to meters and calculate BMI. Comparison operators check measurement limits and select a BMI category.
 - **Input and output:** `input()` collects measurements; `print()` and f-strings display validation messages and results.
 - **Selection structures:** `if` conditions check input format and measurement limits; an `if`/`elif` chain selects the BMI category.
-- **Repetition structures:** `while` loops repeat each measurement prompt until a valid value is provided, repeat the menu prompt until the user chooses a valid option, and allow another calculation when requested.
+- **Repetition structures:** A `for` loop displays each row of the BMI category reference table at startup. `while` loops repeat each measurement prompt until a valid value is provided, repeat the menu prompt until the user chooses a valid option, and allow another calculation when requested.
 - **Functions:** Three separate functions handle measurement input, BMI classification, and the main program flow.
 - **Comments and documentation:** The source includes a header, function docstrings, comments that explain key steps, and a Ctrl+C handler.
 
@@ -77,6 +78,15 @@ The program demonstrates these course concepts:
 
 ```text
 === BMI & Health Advisory Tool ===
+
+BMI category reference:
+Below 18.5         Underweight
+18.5 to below 25   Healthy weight
+25 to below 30     Overweight
+30 to below 35     Obesity Class I
+35 to below 40     Obesity Class II
+40 or above        Obesity Class III
+
 Enter your weight in kilograms (1-500): 70
 Enter your height in centimeters (50-250): 175
 
@@ -102,6 +112,15 @@ Thank you for using the BMI & Health Advisory Tool.
 
 ```text
 === BMI & Health Advisory Tool ===
+
+BMI category reference:
+Below 18.5         Underweight
+18.5 to below 25   Healthy weight
+25 to below 30     Overweight
+30 to below 35     Obesity Class I
+35 to below 40     Obesity Class II
+40 or above        Obesity Class III
+
 Enter your weight in kilograms (1-500): 110
 Enter your height in centimeters (50-250): 170
 
@@ -121,6 +140,15 @@ not a medical diagnosis.
 
 ```text
 === BMI & Health Advisory Tool ===
+
+BMI category reference:
+Below 18.5         Underweight
+18.5 to below 25   Healthy weight
+25 to below 30     Overweight
+30 to below 35     Obesity Class I
+35 to below 40     Obesity Class II
+40 or above        Obesity Class III
+
 Enter your weight in kilograms (1-500): .5
 Enter a valid number, such as 65 or 65.5.
 Enter your weight in kilograms (1-500): 55

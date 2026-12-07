@@ -74,6 +74,17 @@ def classify_bmi(bmi):
 def main():
     """Get measurements, calculate BMI, and display the result."""
     print("=== BMI & Health Advisory Tool ===")
+    print("\nBMI category reference:")
+    for bmi_range, category in (
+        ("Below 18.5", "Underweight"),
+        ("18.5 to below 25", "Healthy weight"),
+        ("25 to below 30", "Overweight"),
+        ("30 to below 35", "Obesity Class I"),
+        ("35 to below 40", "Obesity Class II"),
+        ("40 or above", "Obesity Class III"),
+    ):
+        print(f"{bmi_range:<18} {category}")
+
     while True:
         # Collect weight and height using their respective limits.
         weight = get_positive_number(
