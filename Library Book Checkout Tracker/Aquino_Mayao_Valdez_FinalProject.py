@@ -1,6 +1,6 @@
 # Program Name : Library Book Checkout Tracker
 # Course       : CPET 140 / CPT 111 - Computer Programming I
-# Purpose      : Track books, checkouts, returns, and due dates during a session.
+# Purpose      : Track books, borrowers, borrowed dates, returns, and due dates.
 # Author(s)    : Heaven Aquino, John Loyd Mayao, Lawrence Valdez
 # Date         : December 7, 2026
 # How to run   : python Aquino_Mayao_Valdez_FinalProject.py
@@ -193,7 +193,7 @@ def view_catalog(books):
 
 
 def check_out_book(books, loans):
-    """Check out an available copy and record its borrower and due date."""
+    """Check out an available copy and record its borrower and dates."""
     # Feature: give a copy to a borrower and reduce the available count.
     # Do not allow a checkout until at least one book exists.
     if len(books) == 0:
@@ -205,7 +205,7 @@ def check_out_book(books, loans):
         print("Checkout cancelled.")
         return False
 
-    # Save the borrower and due date along with the selected book.
+    # Save the borrower and checkout dates along with the selected book.
     borrower = input("Borrower's name: ").strip()
     if borrower == "":
         print("Borrower's name cannot be blank.")
@@ -213,14 +213,19 @@ def check_out_book(books, loans):
 
     due_date = get_due_date()
     title = books[selected_key]["title"]
+    borrowed_date = date.today().isoformat()
     loans.append({
         "book_key": selected_key,
         "book_title": title,
         "borrower": borrower,
+        "borrowed_date": borrowed_date,
         "due_date": due_date,
     })
     books[selected_key]["available"] -= 1
-    print(f"{title} checked out to {borrower}. Due date: {due_date}.")
+    print(
+        f"{title} checked out to {borrower}. "
+        f"Borrowed: {borrowed_date} | Due: {due_date}."
+    )
     return True
 
 
@@ -238,8 +243,9 @@ def choose_loan(loans):
     for loan in loans:
         title = loan["book_title"]
         borrower = loan["borrower"]
+        borrowed_date = loan["borrowed_date"]
         due_date = loan["due_date"]
-        print(f"{number}. {title} | {borrower} | Due: {due_date}")
+        print(f"{number}. {title} | {borrower} | Borrowed: {borrowed_date} | Due: {due_date}")
         number += 1
     print("0. Cancel")
 
@@ -274,7 +280,12 @@ def view_active_checkouts(loans):
     number = 1
     # Print each checkout with a number the user can recognize.
     for loan in loans:
-        print(f"{number}. {loan['book_title']} | Borrower: {loan['borrower']} | Due: {loan['due_date']}")
+        print(
+            f"{number}. {loan['book_title']} | "
+            f"Borrower: {loan['borrower']} | "
+            f"Borrowed: {loan['borrowed_date']} | "
+            f"Due: {loan['due_date']}"
+        )
         number += 1
 
     return len(loans)

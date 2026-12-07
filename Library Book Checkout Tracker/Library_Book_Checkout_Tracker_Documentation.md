@@ -13,7 +13,7 @@ The Library Book Checkout Tracker is a command-line Python application designed 
 
 Libraries may find it difficult to monitor available copies, record who borrowed each book, and keep track of return dates manually. This program organizes those records and updates the available copy count whenever a book is checked out or returned. It uses terminal input and output through input() and print().
 
-All book and checkout information is stored in memory while the program runs. It is not saved to a file or database, so the information is cleared when the program exits. Due dates must be valid calendar dates in YYYY-MM-DD format. When a book is returned, the program compares its due date with today's date (taken from the computer's clock) and reports whether the book was returned late or on time. A book due today is not considered late. The active checkouts list displays due dates but does not mark overdue books.
+All book and checkout information is stored in memory while the program runs. It is not saved to a file or database, so the information is cleared when the program exits. Due dates must be valid calendar dates in YYYY-MM-DD format. Each checkout records the borrowed date (the computer's current date) and the due date. When a book is returned, the program compares its due date with today's date and reports whether the book was returned late or on time. A book due today is not considered late. The active checkouts list displays borrowed and due dates but does not mark overdue books.
 
 **How to run:** Open a terminal in the folder containing the program and run:
 
@@ -31,12 +31,12 @@ Choose menu option 6 to exit normally. Ctrl+C and Ctrl+Z are not handled by the 
 | 2 | View the catalog and copy counts |
 | 3 | Check out an available book |
 | 4 | Return a checked-out book and show whether it was returned late or on time |
-| 5 | View active checkouts and due dates |
+| 5 | View active checkouts and borrowed and due dates |
 | 6 | Exit |
 
 When a title is already in the catalog, the program matches it without regard to capitalization and increases its total and available copy counts. New titles start with all copies available.
 
-During checkout, the user selects an available title, enters the borrower's name, and supplies a due date. The program records one copy as checked out and reduces the available count by one. If there are no available books, checkout cannot proceed. During a return, the user selects an active checkout; the program removes that checkout, restores one copy to the catalog's available count, and compares the due date with today's date. It then prints "Note: This book was returned late." if today is after the due date, or "Returned on time." otherwise. Entering 0 at a book or checkout selection cancels that operation.
+During checkout, the user selects an available title, enters the borrower's name, and supplies a due date. The program records the current date as the borrowed date, records the due date, and reduces the available count by one. If there are no available books, checkout cannot proceed. During a return, the user selects an active checkout; the selection display includes its borrowed and due dates. The program removes that checkout, restores one copy to the catalog's available count, and compares the due date with today's date. It then prints "Note: This book was returned late." if today is after the due date, or "Returned on time." otherwise. Entering 0 at a book or checkout selection cancels that operation.
 
 ## 3. Function Descriptions
 
@@ -44,14 +44,14 @@ During checkout, the user selects an available title, enters the borrower's name
 |---|---|
 | `get_positive_number(prompt)` | Repeats until a positive whole number is entered, then returns it. |
 | `is_valid_date(date_text)` | Checks the date format, year, month, day, month length, and leap-year rule; returns True or False. |
-| `is_overdue(due_date_text)` | Converts a YYYY-MM-DD due date into a date and compares it with today's date using the `datetime` module; returns True if today is after the due date, otherwise False. |
+| `is_overdue(due_date_text)` | Converts the due date into a date object and compares it with today's date using the `date` class from the `datetime` module; returns True if the due date is before today, otherwise False. |
 | `get_due_date()` | Repeats until a valid date in YYYY-MM-DD format is entered, then returns the date string. |
 | `choose_book(books, available_only)` | Displays catalog titles, optionally showing only titles with available copies; returns the selected title key or an empty string if cancelled or no eligible titles are available. |
 | `add_book(books)` | Adds a title or increases the copies of an existing title; returns whether the addition succeeded. |
 | `view_catalog(books)` | Displays each title's available, checked-out, and total copies; returns the number of titles displayed. |
-| `check_out_book(books, loans)` | Validates a checkout, records the borrower and due date, reduces availability, and returns whether checkout succeeded. |
-| `choose_loan(loans)` | Displays active checkouts and returns the selected loan's list index, or -1 if cancelled or no active checkouts exist. |
-| `view_active_checkouts(loans)` | Displays active borrowers and due dates; returns the number of checkouts displayed. |
+| `check_out_book(books, loans)` | Validates a checkout, records the borrower, current borrowed date, and due date, reduces availability, and returns whether checkout succeeded. |
+| `choose_loan(loans)` | Displays active checkouts with their borrowed and due dates and returns the selected loan's list index, or -1 if cancelled or no active checkouts exist. |
+| `view_active_checkouts(loans)` | Displays active borrowers with borrowed and due dates; returns the number of checkouts displayed. |
 | `return_book(books, loans)` | Removes the selected checkout, restores one available copy, uses `is_overdue()` to display whether the book was returned late or on time, and returns whether the return succeeded. |
 | `main()` | Creates the in-memory catalog and checkout list, runs the menu, and calls the appropriate functions until the user exits. |
 
@@ -59,7 +59,7 @@ During checkout, the user selects an available title, enters the borrower's name
 
 The books dictionary uses each lowercase book title as a key. Each value is another dictionary containing the display title, total number of copies, and number of available copies. Lowercase keys make titles such as Dune and dune refer to the same catalog entry.
 
-The loans list stores one dictionary for each active checkout. A loan record contains the book key, display title, borrower's name, and due date. The book key connects each checkout to its catalog entry so a return can update the correct available-copy count. The stored due date is also used at return time to decide whether the book is late. Both data structures exist only for the current program session.
+The loans list stores one dictionary for each active checkout. A loan record contains the book key, display title, borrower's name, borrowed date, and due date. The borrowed date is the date the checkout is made, recorded in YYYY-MM-DD format. The book key connects each checkout to its catalog entry so a return can update the correct available-copy count. The stored due date is used at return time to decide whether the book is late. Both data structures exist only for the current program session.
 
 The program demonstrates these introductory programming concepts:
 
@@ -125,7 +125,7 @@ Choose a book:
 Book number: 1
 Borrower's name: Alex
 Due date (YYYY-MM-DD): 2026-12-15
-The Little Prince checked out to Alex. Due date: 2026-12-15.
+The Little Prince checked out to Alex. Borrowed: 2026-12-07 | Due: 2026-12-15.
 ```
 
 **Figure 4. Invalid Input Handling and Checking Out Another Book**
@@ -187,7 +187,7 @@ Borrower's name: Sam
 Due date (YYYY-MM-DD): 2026-02-30
 Enter a valid calendar date in YYYY-MM-DD format.
 Due date (YYYY-MM-DD): 2026-12-20
-Dune checked out to Sam. Due date: 2026-12-20.
+Dune checked out to Sam. Borrowed: 2026-12-07 | Due: 2026-12-20.
 ```
 
 **Figure 5. Viewing Active Checkouts**
@@ -203,8 +203,8 @@ Dune checked out to Sam. Due date: 2026-12-20.
 Choose an option (1-6): 5
 
 --- Active Checkouts ---
-1. The Little Prince | Borrower: Alex | Due: 2026-12-15
-2. Dune | Borrower: Sam | Due: 2026-12-20
+1. The Little Prince | Borrower: Alex | Borrowed: 2026-12-07 | Due: 2026-12-15
+2. Dune | Borrower: Sam | Borrowed: 2026-12-07 | Due: 2026-12-20
 ```
 
 **Figure 6. Returning a Book (On Time)**
@@ -220,8 +220,8 @@ Choose an option (1-6): 5
 Choose an option (1-6): 4
 
 Choose a checkout to return:
-1. The Little Prince | Alex | Due: 2026-12-15
-2. Dune | Sam | Due: 2026-12-20
+1. The Little Prince | Alex | Borrowed: 2026-12-07 | Due: 2026-12-15
+2. Dune | Sam | Borrowed: 2026-12-07 | Due: 2026-12-20
 0. Cancel
 Checkout number: 1
 The Little Prince returned by Alex.
