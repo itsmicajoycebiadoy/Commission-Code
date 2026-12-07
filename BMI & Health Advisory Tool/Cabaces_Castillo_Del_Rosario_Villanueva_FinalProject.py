@@ -2,7 +2,7 @@
 # Course       : CPET 140 / CPT 111 - Computer Programming I
 # Purpose      : Calculate BMI, classify the result, and display general advice.
 # Author       : Ryan C. Cabaces, Michael John S. Castillo, Giolo Windley A. Del Rosario, P-Jay E. Villanueva
-# Date         : December 7, 2026
+# Date         : December 9, 2026
 # How to run   : python Cabaces_Castillo_Del_Rosario_Villanueva_FinalProject.py
 
 
