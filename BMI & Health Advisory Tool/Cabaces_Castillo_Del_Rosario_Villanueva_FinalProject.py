@@ -102,7 +102,7 @@ def main():
         print("Note: BMI is a general screening measure,")
         print("not a medical diagnosis.")
 
-        # Let the user start another diagnosis or finish the program.
+        # Let the user perform another calculation or finish the program.
         while True:
             choice = input(
                 "\nWhat would you like to do?\n"

@@ -20,7 +20,7 @@ The program gets input and displays results in the terminal using `input()` and 
 **How to run:** Open a terminal in the folder containing the program and execute:
 
 ```text
-python Cabaces_Castillo_Del_Rosario_Villanueava_FinalProject.py
+python Cabaces_Castillo_Del_Rosario_Villanueva_FinalProject.py
 ```
 
 ## 2. Main Features
@@ -67,7 +67,7 @@ The program demonstrates these course concepts:
 - **Operators:** Arithmetic operators convert centimeters to meters and calculate BMI. Comparison operators check measurement limits and select a BMI category.
 - **Input and output:** `input()` collects measurements; `print()` and f-strings display validation messages and results.
 - **Selection structures:** `if` conditions check input format and measurement limits; an `if`/`elif` chain selects the BMI category.
-- **Repetition structures:** `while` loops repeat each measurement prompt until a valid value is provided, repeat the menu prompt until the user chooses a valid option, and allow another diagnosis when requested.
+- **Repetition structures:** `while` loops repeat each measurement prompt until a valid value is provided, repeat the menu prompt until the user chooses a valid option, and allow another calculation when requested.
 - **Functions:** Three separate functions handle measurement input, BMI classification, and the main program flow.
 - **Comments and documentation:** The source includes a header, function docstrings, comments that explain key steps, and a Ctrl+C handler.
 
